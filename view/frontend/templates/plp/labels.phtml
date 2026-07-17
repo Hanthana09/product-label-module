@@ -1,0 +1,48 @@
+<?php $product = $block->getProduct(); ?>
+
+<div
+    class="bs-plp-labels"
+    x-data="productLabelItem()"
+    x-init="init($el)"
+    data-label-ids="<?= $product->getData('your_attr_code') ?>"
+>
+    <!-- LEFT TOP -->
+    <div class="bs-pos lt">
+        <template x-for="label in grouped.lt" :key="label.label_id">
+            <span
+                class="bs-pl-badge"
+                :style="`background:${label.bg_color};color:${label.text_color}`"
+                x-text="label.label_text"
+            ></span>
+        </template>
+    </div>
+
+    <!-- RIGHT TOP -->
+    <div class="bs-pos rt">
+        <template x-for="label in grouped.rt" :key="label.label_id">
+            <span
+                class="bs-pl-badge"
+                :style="`background:${label.bg_color};color:${label.text_color}`"
+                x-text="label.label_text"
+            ></span>
+        </template>
+    </div>
+
+    <!-- RIGHT BOTTOM -->
+    <div class="bs-pos rb">
+        <template x-for="label in grouped.rb" :key="label.label_id">
+            <span
+                class="bs-pl-badge"
+                :style="`background:${label.bg_color};color:${label.text_color}`"
+                x-text="label.label_text"
+            ></span>
+        </template>
+    </div>
+
+    <!-- LEFT BOTTOM (DISCOUNT ONLY) -->
+    <div class="bs-pos lb">
+        <template x-if="discount">
+            <span class="bs-pl-badge discount" x-text="discount"></span>
+        </template>
+    </div>
+</div>

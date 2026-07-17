@@ -1,0 +1,29 @@
+{
+    "bs_productlabel_label": {
+        "column": {
+            "label_id": true,
+            "option_id": true,
+            "bg_color": true,
+            "text_color": true,
+            "position": true,
+            "sort_order": true,
+            "website_id": true,
+            "label_text": true,
+            "position_plp": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "bs_productlabel_jsonstatus": {
+        "column": {
+            "jsonstatus_id": true,
+            "store_id": true,
+            "file_path": true,
+            "updated_at": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    }
+}

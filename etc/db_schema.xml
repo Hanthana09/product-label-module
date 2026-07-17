@@ -1,0 +1,26 @@
+<?xml version="1.0" ?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+	<table name="bs_productlabel_label" resource="default" engine="innodb" comment="bs_productlabel_label Table">
+		<column xsi:type="int" name="label_id" padding="10" unsigned="true" nullable="false" identity="true" comment="Entity Id"/>
+		<constraint xsi:type="primary" referenceId="PRIMARY">
+			<column name="label_id"/>
+		</constraint>
+		<column name="option_id" nullable="true" xsi:type="int" comment="option_id" identity="false"/>
+		<column name="bg_color" nullable="true" xsi:type="varchar" comment="bg_color" length="255"/>
+		<column name="text_color" nullable="true" xsi:type="varchar" comment="text_color" length="255"/>
+		<column name="position" nullable="true" xsi:type="int" comment="position" identity="false"/>
+        <column name="position_plp" nullable="true" xsi:type="int" comment="position_plp" identity="false"/>
+		<column name="sort_order" nullable="true" xsi:type="int" comment="sort_order" identity="false"/>
+        <column name="website_id" nullable="true" xsi:type="int" comment="website_id" identity="false"/>
+        <column name="label_text" nullable="true" xsi:type="varchar" comment="label_text" length="255"/>
+	</table>
+	<table name="bs_productlabel_jsonstatus" resource="default" engine="innodb" comment="bs_productlabel_jsonstatus Table">
+		<column xsi:type="int" name="jsonstatus_id" padding="10" unsigned="true" nullable="false" identity="true" comment="Entity Id"/>
+		<constraint xsi:type="primary" referenceId="PRIMARY">
+			<column name="jsonstatus_id"/>
+		</constraint>
+		<column name="store_id" nullable="true" xsi:type="int" comment="store_id" identity="false"/>
+		<column name="file_path" nullable="true" xsi:type="text" comment="file_path"/>
+		<column name="updated_at" nullable="false" xsi:type="timestamp" comment="updated_at"/>
+	</table>
+</schema>

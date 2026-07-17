@@ -1,0 +1,27 @@
+<?xml version="1.0" ?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+<menu>
+    <add id="BS_ProductLabel::product_label"
+         module="BS_ProductLabel"
+         resource="BS_ProductLabel::product_label"
+         sortOrder="40"
+         title="Product Label"
+         parent="BS_Base::menu"
+    />
+    <add action="bs_productlabel/label/index"
+         id="BS_ProductLabel::product_label_index"
+         module="BS_ProductLabel"
+         parent="BS_ProductLabel::product_label"
+         resource="BS_ProductLabel::product_label_index"
+         sortOrder="50" title="Labels"
+    />
+    <add action="bs_productlabel/jsonstatus/index"
+         id="BS_ProductLabel::bs_productlabel_json"
+         module="BS_ProductLabel"
+         parent="BS_ProductLabel::product_label"
+         resource="BS_ProductLabel::bs_productlabel_json"
+         sortOrder="100"
+         title="Label Generate"
+    />
+</menu>
+</config>

@@ -1,0 +1,16 @@
+<div
+    x-data='hyvaProductLabels(<?= json_encode($block->getJsonConfig()) ?>)'
+    x-init="init()"
+>
+    <template x-if="grouped.title.length">
+        <div class="bs-pl-title">
+            <template x-for="label in grouped.title" :key="label.label_id">
+                <span
+                    class="bs-pl-badge"
+                    :style="`background:${label.bg_color};color:${label.text_color}`"
+                    x-text="label.label_text"
+                ></span>
+            </template>
+        </div>
+    </template>
+</div>

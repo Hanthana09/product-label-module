@@ -1,0 +1,94 @@
+<script>
+    document.addEventListener('alpine:init', () => {
+
+        // ✅ DEFINE STORE ONCE
+        Alpine.store('productLabels', {
+            labels: {},
+            loaded: false,
+
+            async load(url) {
+                if (this.loaded) return;
+
+                try {
+                    this.labels = await fetch(url).then(r => r.json());
+                    this.loaded = true;
+                } catch (e) {
+                    this.labels = {};
+                }
+            },
+
+            getLabels(ids) {
+                return (ids || '')
+                    .split(',')
+                    .map(id => this.labels[id])
+                    .filter(Boolean);
+            }
+        });
+
+        // ✅ LOAD JSON ONCE
+        Alpine.store('productLabels').load('<?= $block->getLabelJsonUrl() ?>');
+    });
+
+    function productLabelItem() {
+        return {
+            grouped: {
+                lt: [],
+                rt: [],
+                rb: []
+            },
+            discount: '',
+
+            init(el) {
+                const store = Alpine.store('productLabels');
+
+                // ❗ Wait until JSON is loaded
+                if (!store.loaded) {
+                    setTimeout(() => this.init(el), 50);
+                    return;
+                }
+
+                const ids = el.dataset.labelIds || '';
+                const labels = store.getLabels(ids);
+
+                // ✅ GROUP LABELS
+                labels.forEach(label => {
+                    const pos = parseInt(label.position_plp);
+
+                    if (pos === 1) this.grouped.lt.push(label);
+                    if (pos === 2) this.grouped.rt.push(label);
+                    if (pos === 3) this.grouped.rb.push(label);
+                });
+
+                // ✅ DISCOUNT (Hyvä-safe fallback)
+                this.calculateDiscount(el);
+            },
+
+            calculateDiscount(el) {
+                // Try multiple selectors (Hyvä varies)
+                const container = el.closest('.product-item');
+
+                if (!container) return;
+
+                const oldEl = container.querySelector('.old-price .price');
+                const finalEl = container.querySelector('.price');
+
+                if (!oldEl || !finalEl) return;
+
+                const oldPrice = this.toNumber(oldEl.textContent);
+                const finalPrice = this.toNumber(finalEl.textContent);
+
+                if (!oldPrice || !finalPrice || finalPrice >= oldPrice) return;
+
+                const pct = Math.round(((oldPrice - finalPrice) / oldPrice) * 100);
+
+                this.discount = pct > 0 ? `-${pct}%` : '';
+            },
+
+            toNumber(str) {
+                return parseFloat(
+                    (str || '').replace(/[^\d.]/g, '')
+                );
+            }
+        }
+    }
+</script>

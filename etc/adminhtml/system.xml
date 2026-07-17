@@ -1,0 +1,64 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © 2026 B&S International. All rights reserved.
+ * https://www.bs-group-sa.com/
+ */
+
+/**
+ * @category BS
+ * @package  BS_ProductLabel
+ * @license  http://opensource.org/licenses/osl-3.0.php  Open Software License (OSL 3.0)
+ *
+ * @author   Namal Dissanayake <ndissanayake@bs-international.nl>
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="bsproductlabel" translate="label" type="text" sortOrder="550" showInDefault="1" showInWebsite="1" showInStore="1">
+            <class>separator-top</class>
+            <label>Product Label</label>
+            <tab>bstab</tab>
+            <resource>BS_ProductLabel::configuration</resource>
+            <group id="general" translate="label" type="text" sortOrder="1" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>General</label>
+                <field id="enabled" translate="enable" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Enable</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[Select <b>Yes</b> to enable this module.]]></comment>
+                </field>
+                <field id="enabled_discount" translate="enable" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Enable Discount label</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="hide_below" translate="enable" type="text" sortOrder="11" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Discount label hide below (%)</label>
+                </field>
+                <field id="excluded_brand_ids" translate="enable" type="text" sortOrder="11" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Discount label exclude brands(ids)</label>
+                    <comment><![CDATA[Comma (,) separated ids, Eg-: 3334,4567,678]]></comment>
+                </field>
+                <field id="discount_label_position"
+                       translate="label"
+                       type="select"
+                       sortOrder="12"
+                       showInDefault="1"
+                       showInWebsite="1"
+                       showInStore="1"
+                       canRestore="1">
+                    <label>Discount Label Position</label>
+                    <comment>Select where the discount label should appear</comment>
+                    <source_model>BS\ProductLabel\Model\Config\Source\DiscountLabelPosition</source_model>
+                </field>
+                <field id="bg_color_discount_label" translate="label comment"  sortOrder="116" type="text" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Discount label Background Color</label>
+                    <frontend_model>BS\ProductLabel\Block\ColorPicker</frontend_model>
+                </field>
+                <field id="attr_code" translate="enable" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Attribute code</label>
+                    <comment><![CDATA[Akeneo attribute code.]]></comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

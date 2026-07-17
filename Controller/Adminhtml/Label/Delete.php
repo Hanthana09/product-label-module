@@ -1,0 +1,43 @@
+<?php
+declare(strict_types=1);
+
+namespace BS\ProductLabel\Controller\Adminhtml\Label;
+
+class Delete extends \BS\ProductLabel\Controller\Adminhtml\Label
+{
+
+    /**
+     * Delete action
+     *
+     * @return \Magento\Framework\Controller\ResultInterface
+     */
+    public function execute()
+    {
+        /** @var \Magento\Backend\Model\View\Result\Redirect $resultRedirect */
+        $resultRedirect = $this->resultRedirectFactory->create();
+        // check if we know what should be deleted
+        $id = $this->getRequest()->getParam('label_id');
+        if ($id) {
+            try {
+                // init model and delete
+                $model = $this->_objectManager->create(\BS\ProductLabel\Model\Label::class);
+                $model->load($id);
+                $model->delete();
+                // display success message
+                $this->messageManager->addSuccessMessage(__('You deleted the Label.'));
+                // go to grid
+                return $resultRedirect->setPath('*/*/');
+            } catch (\Exception $e) {
+                // display error message
+                $this->messageManager->addErrorMessage($e->getMessage());
+                // go back to edit form
+                return $resultRedirect->setPath('*/*/edit', ['label_id' => $id]);
+            }
+        }
+        // display error message
+        $this->messageManager->addErrorMessage(__('We can\'t find a Label to delete.'));
+        // go to grid
+        return $resultRedirect->setPath('*/*/');
+    }
+}
+

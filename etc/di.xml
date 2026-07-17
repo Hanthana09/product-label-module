@@ -1,0 +1,29 @@
+<?xml version="1.0" ?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+	<preference for="BS\ProductLabel\Api\LabelRepositoryInterface" type="BS\ProductLabel\Model\LabelRepository"/>
+	<preference for="BS\ProductLabel\Api\Data\LabelInterface" type="BS\ProductLabel\Model\Label"/>
+	<preference for="BS\ProductLabel\Api\Data\LabelSearchResultsInterface" type="Magento\Framework\Api\SearchResults"/>
+	<virtualType name="BS\ProductLabel\Model\ResourceModel\Label\Grid\Collection" type="Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult">
+		<arguments>
+			<argument name="mainTable" xsi:type="string">bs_productlabel_label</argument>
+			<argument name="resourceModel" xsi:type="string">BS\ProductLabel\Model\ResourceModel\Label\Collection</argument>
+		</arguments>
+	</virtualType>
+	<type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+		<arguments>
+			<argument name="collections" xsi:type="array">
+				<item name="bs_productlabel_label_listing_data_source" xsi:type="string">BS\ProductLabel\Model\ResourceModel\Label\Grid\Collection</item>
+				<item name="bs_productlabel_jsonstatus_listing_data_source" xsi:type="string">BS\ProductLabel\Model\ResourceModel\JsonStatus\Grid\Collection</item>
+			</argument>
+		</arguments>
+	</type>
+	<preference for="BS\ProductLabel\Api\JsonStatusRepositoryInterface" type="BS\ProductLabel\Model\JsonStatusRepository"/>
+	<preference for="BS\ProductLabel\Api\Data\JsonStatusInterface" type="BS\ProductLabel\Model\JsonStatus"/>
+	<preference for="BS\ProductLabel\Api\Data\JsonStatusSearchResultsInterface" type="Magento\Framework\Api\SearchResults"/>
+	<virtualType name="BS\ProductLabel\Model\ResourceModel\JsonStatus\Grid\Collection" type="Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult">
+		<arguments>
+			<argument name="mainTable" xsi:type="string">bs_productlabel_jsonstatus</argument>
+			<argument name="resourceModel" xsi:type="string">BS\ProductLabel\Model\ResourceModel\JsonStatus\Collection</argument>
+		</arguments>
+	</virtualType>
+</config>

@@ -1,0 +1,205 @@
+<script>
+    document.addEventListener('alpine:init', () => {
+        if (!Alpine.store('productLabels')) {
+            Alpine.store('productLabels', {
+                labels: {},
+                loaded: false,
+                loading: false,
+
+                async load(url) {
+                    if (this.loaded || this.loading) return;
+
+                    this.loading = true;
+
+                    try {
+                        this.labels = await fetch(url).then(response => response.json());
+                        this.loaded = true;
+                    } catch (e) {
+                        this.labels = {};
+                    } finally {
+                        this.loading = false;
+                    }
+                },
+
+                getLabels(ids) {
+                    return (ids || '')
+                        .split(',')
+                        .map(id => id.trim())
+                        .filter(Boolean)
+                        .map(id => this.labels[id])
+                        .filter(Boolean);
+                }
+            });
+        }
+
+        Alpine.store('productLabels').load('<?= $escaper->escapeUrl($block->getLabelJsonUrl()) ?>');
+    });
+
+    function productLabelItem() {
+        return {
+            grouped: {
+                lt: [],
+                rt: [],
+                rb: []
+            },
+            discount: '',
+
+            init(el = null) {
+                const rootEl = el || this.$el;
+
+                const tryInit = () => {
+                    const store = Alpine.store('productLabels');
+
+                    if (!rootEl) {
+                        return;
+                    }
+
+                    if (!store || !store.loaded) {
+                        setTimeout(tryInit, 50);
+                        return;
+                    }
+
+                    this.renderLabels(rootEl);
+                    this.calculateDiscount(rootEl);
+                };
+
+                tryInit();
+            },
+
+            renderLabels(rootEl) {
+                this.grouped = {
+                    lt: [],
+                    rt: [],
+                    rb: []
+                };
+
+                const ids = rootEl.dataset.labelIds || '';
+                const labels = Alpine.store('productLabels')
+                    .getLabels(ids)
+                    .sort((a, b) => (parseInt(a.sort_order || 0, 10) - parseInt(b.sort_order || 0, 10)));
+
+                labels.forEach(label => {
+                    const pos = parseInt(label.position_plp || 0, 10);
+
+                    if (pos === 1) this.grouped.lt.push(label);
+                    if (pos === 2) this.grouped.rt.push(label);
+                    if (pos === 3) this.grouped.rb.push(label);
+                });
+            },
+
+            calculateDiscount(rootEl) {
+                this.discount = '';
+
+                const card = rootEl.closest('.product-item, .product-card, form, li');
+
+                if (!card) {
+                    return;
+                }
+
+                const oldEl = card.querySelector('.old-price .price');
+                const finalEl =
+                    card.querySelector('.special-price .price') ||
+                    card.querySelector('.final-price .price') ||
+                    card.querySelector('.price-final_price .price') ||
+                    card.querySelector('.price');
+
+                if (!oldEl || !finalEl) {
+                    return;
+                }
+
+                const oldPrice = this.toNumber(oldEl.textContent);
+                const finalPrice = this.toNumber(finalEl.textContent);
+
+                if (!isFinite(oldPrice) || !isFinite(finalPrice) || oldPrice <= 0 || finalPrice >= oldPrice) {
+                    return;
+                }
+
+                const pct = Math.round(((oldPrice - finalPrice) / oldPrice) * 100);
+
+                if (pct > 0) {
+                    this.discount = `-${pct}%`;
+                }
+            },
+
+            toNumber(value) {
+                if (!value) {
+                    return NaN;
+                }
+
+                let normalized = String(value)
+                    .replace(/\s/g, '')
+                    .replace(/[^0-9,.\-]/g, '');
+
+                const hasComma = normalized.indexOf(',') !== -1;
+                const hasDot = normalized.indexOf('.') !== -1;
+
+                if (hasComma && hasDot) {
+                    if (normalized.lastIndexOf(',') > normalized.lastIndexOf('.')) {
+                        normalized = normalized.replace(/\./g, '').replace(',', '.');
+                    } else {
+                        normalized = normalized.replace(/,/g, '');
+                    }
+                } else if (hasComma) {
+                    normalized = normalized.replace(',', '.');
+                }
+
+                return parseFloat(normalized);
+            }
+        }
+    }
+</script>
+<style type="text/css">
+    .product-card__image-wrapper {
+        position: relative;
+    }
+
+    .bs-plp-labels {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 5;
+    }
+
+    .bs-pos {
+        position: absolute;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .bs-pos.lt {
+        top: 10px;
+        left: 10px;
+    }
+
+    .bs-pos.rt {
+        top: 10px;
+        right: 10px;
+        align-items: flex-end;
+    }
+
+    .bs-pos.rb {
+        right: 10px;
+        bottom: 10px;
+        align-items: flex-end;
+    }
+
+    .bs-pos.lb {
+        left: 10px;
+        bottom: 10px;
+    }
+
+    .bs-pl-badge {
+        display: inline-block;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1.2;
+    }
+
+    .bs-pl-badge.discount {
+        background: <?= $block->getDiscountBgColor() ? $block->getDiscountBgColor() : '#dc2626'?>;
+        color: #fff;
+    }
+</style>

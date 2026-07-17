@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+
+    <body>
+        <referenceBlock name="product.info.title">
+            <block class="BS\ProductLabel\Block\Pdp\Init"
+                   name="bs.productlabel.pdp.above.title"
+                   template="BS_ProductLabel::pdp/above-title.phtml" after="-"/>
+        </referenceBlock>
+        <referenceContainer name="product.info.media">
+            <block class="BS\ProductLabel\Block\Pdp\Init"
+                   name="bs.productlabel.pdp.image.top.left"
+                   template="BS_ProductLabel::pdp/image-left-top.phtml"
+                   after="-"/>
+        </referenceContainer>
+        <referenceBlock name="product.info">
+            <block class="BS\ProductLabel\Block\Pdp\Init"
+                   name="bs.productlabel.pdp.price.before"
+                   template="BS_ProductLabel::pdp/before-price.phtml"
+            />
+        </referenceBlock>
+    </body>
+</page>
